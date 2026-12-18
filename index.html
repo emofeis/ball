@@ -2357,8 +2357,10 @@
                     ? `⏰ (${state.courtCount}面場)\n` + state.courts.map((c, idx) => `  ${courtLabel(idx)}：${minToTime(Number(c.start) * 60)}-${minToTime(Number(c.end) * 60)}`).join('\n')
                     : `⏰ ${minToTime(r.sMin)}-${minToTime(r.eMin)} (${state.courtCount}面場)`;
                 let msg = `匹克球團費明細\n📅 ${state.sessionDate}｜${state.location}\n${timeLine}\n━━━━━━━━━━━━━━\n`;
-                r.players.forEach(p => msg += `${p.paid ? '✅' : '▫️'} ${p.name} (${p.start}-${p.end})：$${p.finalAmount}\n`);
-                msg += `━━━━━━━━━━━━━━\n應收款 $${Math.round(r.totalCollected)}（✅已收款 $${Math.round(r.paidAmount)}）`;
+                r.players.forEach(p => {
+                    const hrs = Number((p.dur / 60).toFixed(1));
+                    msg += `${p.name} (${hrs}小時)：$${p.finalAmount}\n`;
+                });
                 const ta = document.createElement('textarea'); ta.value = msg; ta.style.position = 'fixed'; ta.style.opacity = '0';
                 document.body.appendChild(ta); ta.select();
                 try { document.execCommand('copy'); showToast('已複製 LINE 收款訊息'); } catch (e) { showToast('複製失敗'); }
